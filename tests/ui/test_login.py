@@ -17,6 +17,7 @@ def test_login_success(login_page):
         ("locked_out_user", "secret_sauce", "locked out"),
         ("standard_user", "wrong_password", "do not match"),
         ("", "secret_sauce", "Username is required"),
+        ("locked_out_user ", "secret_sauce", "Username is required") # On purpose, to test the trim of the username field
     ],
 )
 def test_login_rejected(login_page, username, password, message):
